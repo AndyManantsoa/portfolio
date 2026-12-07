@@ -8,6 +8,12 @@ export interface Certification {
   preview?: string;
   previewWidth?: number;
   previewHeight?: number;
+  distinction?: string;
+  score?: string;
+  onlineAssignments?: string;
+  proctoredExam?: string;
+  duration?: string;
+  date?: string;
 }
 
 // Add Fortinet certificate URLs when available; no issue dates are assumed.
@@ -19,10 +25,20 @@ export const certifications: Certification[] = [
     category: "Security",
   },
   {
-    id: "fortinet-ns2",
-    title: "Fortinet NS2",
-    issuer: "Fortinet",
-    category: "Security",
+    id: "nptel-introduction-to-iot",
+    title: "Introduction to Internet of Things",
+    issuer: "NPTEL – IIT Kharagpur",
+    category: "IoT · Elite · 88%",
+    distinction: "Elite",
+    score: "88%",
+    onlineAssignments: "25/25",
+    proctoredExam: "63/75",
+    duration: "12 weeks",
+    date: "July–October 2026",
+    href: "/certifications/NPTEL-IOT.pdf",
+    preview: "/certifications/nptel-iot-preview.png",
+    previewWidth: 1683,
+    previewHeight: 1190,
   },
   {
     id: "aws-cloud-practitioner-essentials",
