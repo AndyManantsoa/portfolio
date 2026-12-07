@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { certifications } from "@/data/certifications";
+import { landingCertifications as certifications } from "@/data/certifications";
 import { currently } from "@/data/about";
 import styles from "@/components/portfolio/Portfolio.module.css";
 
@@ -60,7 +60,7 @@ export function AboutSections() {
           ) : (
             <p className={styles.description}>No certifications listed yet.</p>
           )}
-          <Link href="/break#certifications" className={styles.link}>View certifications →</Link>
+          <Link href="/certifications" className={styles.link}>View all certifications →</Link>
         </div>
       </section>
     </div>

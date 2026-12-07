@@ -2,6 +2,7 @@
 
 import { Reveal } from "@/components/portfolio/Reveal";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, FileText } from "lucide-react";
@@ -9,11 +10,29 @@ import type { Certification } from "@/data/certifications";
 import shared from "@/components/portfolio/Portfolio.module.css";
 import styles from "./Certifications.module.css";
 
-export function CertificationShowcase({ certifications }: { certifications: Certification[] }) {
-  const [selected, setSelected] = useState(
-    certifications.find((cert) => cert.preview) ?? certifications[0],
-  );
+type CertificationShowcaseProps = {
+  certifications: readonly Certification[];
+  eyebrow?: string;
+  description?: string;
+  headingLevel?: 1 | 2;
+  showAllLink?: boolean;
+};
+
+export function CertificationShowcase({
+  certifications,
+  eyebrow = "BREAK / CERTIFICATIONS",
+  description = "Cloud, networking, and security learning. Select a credential to take a closer look.",
+  headingLevel = 2,
+  showAllLink = false,
+}: CertificationShowcaseProps) {
+  const [selectedId, setSelectedId] = useState<string>();
+  const selected = certifications.find(cert => cert.id === selectedId)
+    ?? certifications.find(cert => cert.preview)
+    ?? certifications[0];
   const reduceMotion = useReducedMotion();
+  const Heading = headingLevel === 1 ? "h1" : "h2";
+
+  if (!selected) return null;
 
   return (
     <section
@@ -24,17 +43,16 @@ export function CertificationShowcase({ certifications }: { certifications: Cert
       <div className={shared.container}>
         <header className={shared.header}>
           <Reveal delay={0}>
-            <p className={shared.eyebrow}>BREAK / CERTIFICATIONS</p>
+            <p className={shared.eyebrow}>{eyebrow}</p>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 id="certifications-heading" className={shared.heading}>
+            <Heading id="certifications-heading" className={shared.heading}>
               The learning behind the work.
-            </h2>
+            </Heading>
           </Reveal>
           <Reveal delay={0.2}>
             <p className={shared.description}>
-              Cybersecurity learning and networking credentials. Select a credential to take a
-              closer look.
+              {description}
             </p>
           </Reveal>
         </header>
@@ -49,7 +67,7 @@ export function CertificationShowcase({ certifications }: { certifications: Cert
                   className={styles.entry}
                   aria-pressed={selected.id === cert.id}
                   aria-controls="certificate-preview"
-                  onClick={() => setSelected(cert)}
+                  onClick={() => setSelectedId(cert.id)}
                 >
                   <span className={styles.number}>
                     {String(index + 1).padStart(2, "0")}
@@ -98,8 +116,6 @@ export function CertificationShowcase({ certifications }: { certifications: Cert
                       <Image
                         src={selected.preview}
                         alt={`${selected.title} certificate`}
-                        width={selected.previewWidth}
-                        height={selected.previewHeight}
                         sizes="(min-width: 1024px) 680px, (min-width: 768px) 55vw, 100vw"
                         className={styles.document}
                       />
@@ -107,7 +123,7 @@ export function CertificationShowcase({ certifications }: { certifications: Cert
                       <div className={styles.empty}>
                         <FileText aria-hidden="true" />
                         <p>{selected.title}</p>
-                        <span>Preview not added yet.</span>
+                        <span>{selected.assetNotice ?? "Preview not added yet."}</span>
                       </div>
                     )}
                   </div>
@@ -128,6 +144,9 @@ export function CertificationShowcase({ certifications }: { certifications: Cert
             </div>
           </div>
         </Reveal>
+        {showAllLink && <Reveal><div className={shared.tooling}>
+          <Link href="/certifications" className={shared.link}>View all certifications <ArrowUpRight aria-hidden="true" /></Link>
+        </div></Reveal>}
       </div>
     </section>
   );

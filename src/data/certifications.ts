@@ -1,3 +1,11 @@
+import type { StaticImageData } from "next/image";
+import awsPreview from "../../public/certifications/aws-preview.webp";
+import networksPreview from "../../public/certifications/nptel-networks-preview.webp";
+import iotPreview from "../../public/certifications/nptel-iot-preview.webp";
+import mernPreview from "../../public/certifications/mern-preview.webp";
+import webdevPreview from "../../public/certifications/webdev-preview.webp";
+import fortinetPreview from "../../public/certifications/fortinet-preview.webp";
+
 export interface Certification {
   id: string;
   title: string;
@@ -5,9 +13,8 @@ export interface Certification {
   category: string;
   year?: number;
   href?: string;
-  preview?: string;
-  previewWidth?: number;
-  previewHeight?: number;
+  preview?: StaticImageData;
+  assetNotice?: string;
   distinction?: string;
   score?: string;
   onlineAssignments?: string;
@@ -16,13 +23,15 @@ export interface Certification {
   date?: string;
 }
 
-// Add Fortinet certificate URLs when available; no issue dates are assumed.
+// Titles and documents are taken from the supplied certificate originals.
 export const certifications: Certification[] = [
   {
     id: "fortinet-ns1",
-    title: "Fortinet NS1",
+    title: "Cybersecurity and Cloud Fundamentals 1.0",
     issuer: "Fortinet",
-    category: "Security",
+    category: "Security · Course completion certificate",
+    href: "/certifications/Fortinet-NS1.pdf",
+    preview: fortinetPreview,
   },
   {
     id: "nptel-introduction-to-iot",
@@ -36,9 +45,7 @@ export const certifications: Certification[] = [
     duration: "12 weeks",
     date: "July–October 2026",
     href: "/certifications/NPTEL-IOT.pdf",
-    preview: "/certifications/nptel-iot-preview.png",
-    previewWidth: 1683,
-    previewHeight: 1190,
+    preview: iotPreview,
   },
   {
     id: "aws-cloud-practitioner-essentials",
@@ -46,28 +53,52 @@ export const certifications: Certification[] = [
     issuer: "AWS",
     category: "Cloud · Course completion",
     href: "/certifications/AWS-Certificate.pdf",
-    preview: "/certifications/aws-preview.png",
-    previewWidth: 792,
-    previewHeight: 612,
+    preview: awsPreview,
   },
   {
     id: "nptel-computer-networks",
     title: "Computer Networks And Internet Protocol",
     issuer: "NPTEL",
-    category: "Networking · Coursework",
+    category: "Networking · Course completion certificate",
     href: "/certifications/Computer%20Networks%20And%20Internet%20Protocol.pdf",
-    preview: "/certifications/nptel-preview.png",
-    previewWidth: 2552,
-    previewHeight: 1829,
+    preview: networksPreview,
+  },
+  {
+    id: "mind-luster-mern-stack",
+    title: "MERN Stack series",
+    issuer: "Mind Luster",
+    category: "Web development · Course completion",
+    href: "/certifications/MERN.pdf",
+    preview: mernPreview,
+  },
+  {
+    id: "mind-luster-link-persistency",
+    title: "Link persistency in web development for developers",
+    issuer: "Mind Luster",
+    category: "Web development · Course completion",
+    href: "/certifications/WebDev.pdf",
+    preview: webdevPreview,
   },
 ];
 
-// Keep the landing page's full credential list unchanged.
-export const breakCertifications = certifications
-  .filter(cert => ["fortinet-ns1", "nptel-computer-networks"].includes(cert.id))
-  .map(cert => ({
-    ...cert,
-    category: cert.id === "nptel-computer-networks"
-      ? "Networking · Course completion certificate"
-      : "Security · Certificate not supplied",
-  }));
+function selectCertifications(ids: readonly string[]): Certification[] {
+  return ids.map(id => {
+    const certificate = certifications.find(cert => cert.id === id);
+    if (!certificate) throw new Error(`Unknown certificate identifier: ${id}`);
+    return certificate;
+  });
+}
+
+// Preserve the landing list while the dedicated page exposes the full dataset.
+export const landingCertifications = selectCertifications([
+  "fortinet-ns1",
+  "nptel-introduction-to-iot",
+  "aws-cloud-practitioner-essentials",
+  "nptel-computer-networks",
+]);
+
+export const breakCertifications = selectCertifications([
+  "aws-cloud-practitioner-essentials",
+  "nptel-computer-networks",
+  "fortinet-ns1",
+]);
