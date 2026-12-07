@@ -2,6 +2,7 @@ export const methodology = ["Reconnaissance", "Enumeration", "Attack surface", "
 
 export interface Writeup {
   slug: string;
+  published: boolean;
   title: string;
   category: string;
   date?: string;
@@ -9,22 +10,33 @@ export interface Writeup {
   description: string;
   tags: string[];
   tools: string[];
-  status: "Lab outline" | "Completed lab" | "Authorized work";
-  target: string;
-  scope: string;
-  objective: string;
-  methodology: string[];
+  status: "Lab outline" | "Completed lab" | "Authorized work" | "Hands-on practice";
+  target?: string;
+  scope?: string;
+  objective?: string;
+  methodology?: string[];
   findings?: string[];
   impact?: string;
   reproduction?: string[];
   remediation?: string[];
 }
 
-// Replace these clearly labeled outlines with evidence from completed, authorized labs.
-// Leave results empty until validated; these entries do not claim completed testing.
+// Unpublished outlines are retained for future documented work.
+// Admit entries explicitly; leave results empty until supported by evidence.
 export const writeups: Writeup[] = [
   {
+    slug: "owasp-webgoat",
+    published: true,
+    title: "OWASP WebGoat — Web Application Penetration Testing",
+    category: "Web application security",
+    status: "Hands-on practice",
+    description: "Hands-on web application penetration testing conducted in an intentionally vulnerable, controlled learning environment to develop practical vulnerability assessment and offensive security skills.",
+    tags: ["WebGoat", "Vulnerability Assessment", "Web Penetration Testing"],
+    tools: ["Burp Suite", "Gobuster", "SecLists", "Hydra"],
+  },
+  {
     slug: "authentication-session-testing",
+    published: false,
     title: "Authentication & Session Testing",
     category: "Web application security",
     description: "A lab plan for testing authentication flows, sessions, authorization, and common access-control weaknesses.",
@@ -38,6 +50,7 @@ export const writeups: Writeup[] = [
   },
   {
     slug: "idor-access-control-lab",
+    published: false,
     title: "IDOR / Broken Access Control Lab",
     category: "Access control",
     description: "A controlled lab outline for checking object ownership and permissions between test accounts.",
@@ -51,6 +64,7 @@ export const writeups: Writeup[] = [
   },
   {
     slug: "web-enumeration-lab",
+    published: false,
     title: "Web Enumeration Lab",
     category: "Attack surface mapping",
     description: "A learning exercise for mapping routes, inputs, and exposed functionality in a local lab.",
@@ -64,7 +78,7 @@ export const writeups: Writeup[] = [
   },
 ];
 
-export function getWriteupBySlug(slug: string) { return writeups.find(w => w.slug === slug); }
-export function getWriteupsByCategory(category: string) { return writeups.filter(w => w.category.toLowerCase() === category.toLowerCase()); }
-export function getAllWriteups() { return [...writeups].sort((a, b) => (b.date ? Date.parse(b.date) : 0) - (a.date ? Date.parse(a.date) : 0)); }
-export function getWriteupsByTag(tag: string) { return writeups.filter(w => w.tags.some(t => t.toLowerCase() === tag.toLowerCase())); }
+export function getWriteupBySlug(slug: string) { return getAllWriteups().find(w => w.slug === slug); }
+export function getWriteupsByCategory(category: string) { return getAllWriteups().filter(w => w.category.toLowerCase() === category.toLowerCase()); }
+export function getAllWriteups() { return writeups.filter(w => w.published).sort((a, b) => (b.date ? Date.parse(b.date) : 0) - (a.date ? Date.parse(a.date) : 0)); }
+export function getWriteupsByTag(tag: string) { return getAllWriteups().filter(w => w.tags.some(t => t.toLowerCase() === tag.toLowerCase())); }

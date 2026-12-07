@@ -41,6 +41,8 @@ const navItems: NavItem[] = [
   },
 ];
 
+const MotionLink = motion.create(Link);
+
 export function FloatingNavbar() {
   const pathname = usePathname();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -95,35 +97,35 @@ export function FloatingNavbar() {
               )}
 
               {/* Nav item link */}
-              <Link href={item.href}>
-                <motion.button
-                  aria-label={item.ariaLabel}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={cn(
-                    "relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300",
-                    isActive
-                      ? "bg-blue-500/20 text-blue-600 dark:bg-emerald-500/20 dark:text-emerald-400"
-                      : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white",
-                  )}
-                >
-                  <IconComponent className="h-5 w-5" />
+              <MotionLink
+                href={item.href}
+                aria-label={item.ariaLabel}
+                aria-current={isActive ? (pathname === item.href ? "page" : "location") : undefined}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className={cn(
+                  "relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300",
+                  isActive
+                    ? "bg-blue-500/20 text-blue-600 dark:bg-emerald-500/20 dark:text-emerald-400"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white",
+                )}
+              >
+                <IconComponent className="h-5 w-5" />
 
-                  {/* Active indicator - subtle glow */}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeGlow"
-                      className="absolute inset-0 rounded-full border border-blue-400/50 dark:border-emerald-400/50"
-                      initial={false}
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                    />
-                  )}
-                </motion.button>
-              </Link>
+                {/* Active indicator - subtle glow */}
+                {isActive && (
+                  <motion.div
+                    layoutId="activeGlow"
+                    className="absolute inset-0 rounded-full border border-blue-400/50 dark:border-emerald-400/50"
+                    initial={false}
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 30,
+                    }}
+                  />
+                )}
+              </MotionLink>
             </motion.div>
           );
         })}

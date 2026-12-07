@@ -3,9 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { SiGithub } from "react-icons/si";
 import { motion, useReducedMotion } from "framer-motion";
-import type { Project } from "@/data/projects";
+import { hasProjectImage, projectStatusLabels, type Project } from "@/data/projects";
 
 type ProjectCardProps = {
   project: Project;
@@ -28,7 +27,7 @@ export default function ProjectCard({
       {/* Project image */}
       <Link href={`/build/project/${project.slug}`}>
         <div className="relative aspect-16/10 overflow-hidden rounded-3xl border border-white/10 bg-neutral-900">
-          {project.image ? (
+          {hasProjectImage(project) ? (
             <Image
               src={project.image}
               alt={`${project.title} website screenshot`}
@@ -39,14 +38,13 @@ export default function ProjectCard({
             />
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
-              <span className="text-3xl font-medium tracking-tight text-white">
+              <span className="text-xl font-medium tracking-tight text-white sm:text-3xl">
                 {project.title}
               </span>
               <span className="font-mono text-xs tracking-widest text-neutral-400">
-                IN DEVELOPMENT
+                {projectStatusLabels[project.status]}
               </span>
-              <p className="text-sm text-neutral-400">{project.description}</p>
-              <span className="text-sm text-cyan-200">Coming soon →</span>
+              <span className="text-sm text-cyan-200">View project →</span>
             </div>
           )}
 
@@ -71,19 +69,17 @@ export default function ProjectCard({
               </h3>
             </Link>
 
-            {project.status === "coming-soon" && (
-              <p className="mt-2 font-mono text-xs uppercase tracking-wider text-neutral-400">
-                Coming soon
-              </p>
-            )}
+            <p className="mt-2 font-mono text-xs uppercase tracking-wider text-neutral-400">
+              {projectStatusLabels[project.status]}
+            </p>
             <p className="mt-2 max-w-xl text-sm leading-6 text-neutral-400">
               {project.description}
             </p>
           </div>
 
           {/* Links */}
-          <div className="flex shrink-0 gap-2">
-            {project.demo && (
+          {project.demo && project.demo !== "#" && <div className="flex shrink-0 gap-2">
+            {project.demo && project.demo !== "#" && (
               <a
                 href={project.demo}
                 target="_blank"
@@ -94,22 +90,11 @@ export default function ProjectCard({
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             )}
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} GitHub`}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 transition-colors hover:bg-white/10"
-              >
-                <SiGithub className="h-4 w-4" />
-              </a>
-            )}
-          </div>
+          </div>}
         </div>
 
         {/* Technologies */}
-        <div className="mt-4 flex flex-wrap gap-2">
+        {project.technologies.length > 0 && <div className="mt-4 flex flex-wrap gap-2">
           {project.technologies.map((technology) => (
             <span
               key={technology}
@@ -118,7 +103,7 @@ export default function ProjectCard({
               {technology}
             </span>
           ))}
-        </div>
+        </div>}
       </div>
     </motion.article>
   );

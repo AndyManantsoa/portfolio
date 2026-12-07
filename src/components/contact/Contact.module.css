@@ -16,6 +16,7 @@
 .primary:hover { background: rgb(var(--accent)); }
 .copy { color: #c8d2e2; border: 1px solid #ffffff25; background: transparent; cursor: pointer; }
 .copy:hover { background: #ffffff0d; color: white; }
+.copy:disabled { cursor: default; }
 .actions svg { width: 16px; height: 16px; }
 .feedback { min-height: 3rem; margin-top: 1rem; color: #bcc8db; font-size: 0.8125rem; line-height: 1.6; }
 .socialHeading { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; margin: 0 0 1.5rem; }

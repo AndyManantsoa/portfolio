@@ -5,6 +5,8 @@ import { DesktopCursor } from "@/components/cursor/DesktopCursor";
 import { AppBackground } from "@/components/background/AppBackground";
 import { FloatingNavbar } from "@/components/layout/FloatingNavbar";
 import { Footer } from "@/components/layout/Footer";
+import { contact } from "@/data/contact";
+import { pageMetadata, siteUrl } from "@/lib/metadata";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -18,16 +20,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://andyportfolio.dev"),
-  title: "Andy - Developer × Security Researcher",
-  description:
-    "Software Developer and Cybersecurity Enthusiast. Build. Break. Understand.",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://andyportfolio.dev",
-    siteName: "Andy Portfolio",
-  },
+  metadataBase: new URL(siteUrl),
+  ...pageMetadata(`${contact.name} | ${contact.title}`, `${contact.title}. Build. Break. Understand.`, "/"),
 };
 
 export default function RootLayout({

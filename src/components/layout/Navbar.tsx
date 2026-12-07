@@ -24,6 +24,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={item.active ? (pathname === item.href ? "page" : "location") : undefined}
               className={cn(
                 "text-sm font-medium transition-colors",
                 item.active

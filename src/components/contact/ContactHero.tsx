@@ -6,30 +6,31 @@ import { SiGithub, SiInstagram } from "react-icons/si";
 import { useEffect, useRef, useState } from "react";
 import shared from "@/components/portfolio/Portfolio.module.css";
 import styles from "./Contact.module.css";
+import { contact } from "@/data/contact";
 
-const email = "andymanantsoa@myyahoo.com";
+const email = contact.email;
 const contacts = [
   {
     name: "GitHub",
     description: "Code, projects, and work in progress.",
-    href: "https://github.com/AndyManantsoa",
+    href: contact.github,
     icon: SiGithub,
   },
   {
     name: "LinkedIn",
     description: "Professional connections and opportunities.",
-    href: "https://www.linkedin.com/in/AndyManantsoa",
+    href: contact.linkedin,
     icon: FaLinkedin,
   },
   {
     name: "Instagram",
     description: "A little beyond the code.",
-    href: "https://www.instagram.com/manantso_",
+    href: contact.instagram,
     icon: SiInstagram,
   },
 ];
 
-export function ContactHero() {
+export function ContactHero({ resumeHref }: { resumeHref?: string }) {
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
     "idle",
   );
@@ -61,6 +62,7 @@ export function ContactHero() {
           <p className={styles.intro}>
             Development, web security, collaboration, or opportunities — feel
             free to reach out.
+            <span className="block">Based in {contact.location}.</span>
           </p>
         </header>
 
@@ -94,21 +96,22 @@ export function ContactHero() {
                 )}
                 {copyStatus === "copied" ? "Copied" : "Copy address"}
               </button>
-              {/* Place the PDF at public/resume/andy-manantsoa-resume.pdf. */}
-              <a
-                href="/resume/andy-manantsoa-resume.pdf"
+              {resumeHref ? <a
+                href={resumeHref}
                 download
                 className={styles.copy}
               >
                 Download résumé ↓
-              </a>
+              </a> : <button type="button" className={styles.copy} disabled aria-describedby="resume-status">
+                Download résumé ↓
+              </button>}
             </div>
-            <p className={styles.feedback} role="status">
+            <p className={styles.feedback} id="resume-status" role="status">
               {copyStatus === "error"
                 ? "Couldn’t copy the address. Select it above, or use Write an email."
                 : copyStatus === "copied"
                   ? "Email address copied to your clipboard."
-                  : ""}
+                  : resumeHref ? "" : "Updated CV coming soon."}
             </p>
           </section>
 

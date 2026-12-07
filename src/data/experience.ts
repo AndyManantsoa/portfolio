@@ -1,36 +1,27 @@
-// TODO: Update with actual experience data
-
 export interface Experience {
   id: string;
   role: string;
   organization: string;
-  startDate: string;
-  endDate?: string;
-  description: string;
+  location: string;
+  period: string;
   responsibilities: string[];
-  technologies: string[];
-  achievements: string[];
-  current?: boolean;
+  projectSlug: string;
 }
 
 export const experiences: Experience[] = [
   {
-    id: "todo-exp-1",
-    role: "TODO: Job Title",
-    organization: "TODO: Company Name",
-    startDate: "2024-01-01",
-    endDate: "2024-12-31",
-    description: "TODO: Add experience description",
-    responsibilities: ["TODO: Responsibility 1", "TODO: Responsibility 2"],
-    technologies: ["TODO: Tech 1", "TODO: Tech 2"],
-    achievements: ["TODO: Achievement 1"],
+    id: "fmf-internship",
+    role: "Web Application Developer Intern",
+    organization: "Fédération Malagasy de Football (FMF)",
+    location: "Antananarivo, Madagascar",
+    period: "May 2026 – June 2026",
+    responsibilities: [
+      "Developed a financial administration application for payment order generation.",
+      "Implemented beneficiary and transaction management workflows.",
+      "Automated standardized Excel document generation.",
+      "Implemented monthly expense tracking.",
+      "Developed REST API integrations between frontend and backend.",
+    ],
+    projectSlug: "dynamic-order-of-payment",
   },
 ];
-
-export function getAllExperience(): Experience[] {
-  return experiences.sort((a, b) => {
-    const endA = a.endDate ? new Date(a.endDate) : new Date();
-    const endB = b.endDate ? new Date(b.endDate) : new Date();
-    return endB.getTime() - endA.getTime();
-  });
-}

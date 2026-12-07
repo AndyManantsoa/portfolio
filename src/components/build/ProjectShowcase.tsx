@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/portfolio/Reveal";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/data/projects";
+import { projects, sortProjectsByImage } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 import styles from "@/components/portfolio/Portfolio.module.css";
 
@@ -15,7 +15,7 @@ export default function ProjectShowcase() {
           <Reveal delay={0.2}><p className={styles.description}>A collection of applications, systems, and experiments I&apos;ve designed and developed.</p></Reveal>
         </header>
         <div className={styles.projects}>
-          {projects.map((project, index) => <ProjectCard key={project.slug} project={project} eager={index === 0} />)}
+          {sortProjectsByImage(projects.filter(project => project.featured)).map((project, index) => <ProjectCard key={project.slug} project={project} eager={index === 0} />)}
         </div>
         <Reveal><div className={styles.tooling}>
           <Link href="/build/projects" className={styles.link}>View all projects <ArrowUpRight aria-hidden="true" /></Link>

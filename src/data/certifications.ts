@@ -61,3 +61,13 @@ export const certifications: Certification[] = [
     previewHeight: 1829,
   },
 ];
+
+// Keep the landing page's full credential list unchanged.
+export const breakCertifications = certifications
+  .filter(cert => ["fortinet-ns1", "nptel-computer-networks"].includes(cert.id))
+  .map(cert => ({
+    ...cert,
+    category: cert.id === "nptel-computer-networks"
+      ? "Networking · Course completion certificate"
+      : "Security · Certificate not supplied",
+  }));

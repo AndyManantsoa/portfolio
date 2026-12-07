@@ -1,16 +1,16 @@
 import { Reveal } from "@/components/portfolio/Reveal";
 import Link from "next/link";
-import { writeups, type Writeup } from "@/data/writeups";
+import { getAllWriteups, type Writeup } from "@/data/writeups";
 import styles from "@/components/portfolio/Portfolio.module.css";
 
 export function SecurityWorkRows({
-  entries = writeups,
+  entries = getAllWriteups(),
 }: {
   entries?: Writeup[];
 }) {
   return (
     <div>
-      {entries.map((entry, index) => (
+      {entries.filter(entry => entry.published).map((entry, index) => (
         <Reveal key={entry.slug}>
           <article className={styles.workRow}>
             <span className={styles.eyebrow}>
@@ -40,7 +40,7 @@ export function SecurityWorkRows({
               >
                 {entry.status === "Lab outline"
                   ? "View lab outline"
-                  : "View writeup"}{" "}
+                  : entry.status === "Hands-on practice" ? "View overview" : "View writeup"}{" "}
                 →
               </Link>
             </div>
@@ -60,12 +60,12 @@ export function SecurityWork() {
             <p className={styles.eyebrow}>BREAK / WORK</p>
             <h2 className={styles.heading}>Selected security work.</h2>
             <p className={styles.description}>
-              Lab outlines for scoped learning. Completed testing and findings
-              are not claimed.
+              Practical security learning in controlled environments.
             </p>
           </header>
         </Reveal>
         <SecurityWorkRows />
+        <Reveal><div className={styles.tooling}><Link href="/break/writeups" className={styles.link}>View all security write-ups →</Link></div></Reveal>
       </div>
     </section>
   );

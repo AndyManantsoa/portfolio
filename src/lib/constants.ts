@@ -1,3 +1,5 @@
+import { contact } from "@/data/contact";
+
 // Design system constants
 export const COLORS = {
   // BUILD - Light, clean aesthetic
@@ -71,7 +73,7 @@ export const Z_INDEX = {
 export const MICROCOPY = {
   landing: {
     hero: "Build it. Break it. Understand it.",
-    subtitle: "Software Developer × Web Pentester",
+    subtitle: contact.title,
     description:
       "I build full-stack web applications and study how those same systems behave from an offensive-security perspective.",
   },

@@ -5,11 +5,11 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, FileText } from "lucide-react";
-import { certifications } from "@/data/certifications";
+import type { Certification } from "@/data/certifications";
 import shared from "@/components/portfolio/Portfolio.module.css";
 import styles from "./Certifications.module.css";
 
-export function CertificationShowcase() {
+export function CertificationShowcase({ certifications }: { certifications: Certification[] }) {
   const [selected, setSelected] = useState(
     certifications.find((cert) => cert.preview) ?? certifications[0],
   );
@@ -33,7 +33,7 @@ export function CertificationShowcase() {
           </Reveal>
           <Reveal delay={0.2}>
             <p className={shared.description}>
-              Security, cloud, networks, and IoT. Select a credential to take a
+              Cybersecurity learning and networking credentials. Select a credential to take a
               closer look.
             </p>
           </Reveal>
